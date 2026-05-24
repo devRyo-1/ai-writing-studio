@@ -1,26 +1,145 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #FFFFFF;
+  --bg-card: #F5F3EF;
+  --ink: #1A1714;
+  --stone: #8A837B;
+  --stone-light: #C5C0B8;
+  --rust: #C4532A;
+  --rust-dark: #A8421E;
+  --rust-light: #F5E5DF;
+  --border: #D8D3CB;
+  --font-serif: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg) !important;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+/* ---- Form elements ---- */
+
+.field-label {
+  display: block !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.6875rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--stone) !important;
+  margin-bottom: 10px !important;
+}
+
+.field-input {
+  display: block !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  padding: 10px 0 !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.9rem !important;
+  color: var(--ink) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s !important;
+}
+.field-input:focus {
+  border-bottom-color: var(--rust) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.field-input::placeholder {
+  color: var(--stone-light) !important;
+  opacity: 1;
+}
+
+.field-textarea {
+  display: block !important;
+  width: 100% !important;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 2px !important;
+  padding: 14px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.875rem !important;
+  line-height: 1.7 !important;
+  color: var(--ink) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  resize: vertical !important;
+  transition: border-color 0.2s !important;
+}
+.field-textarea:focus {
+  border-color: var(--rust) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.field-textarea::placeholder {
+  color: var(--stone-light) !important;
+  opacity: 1;
+}
+
+.field-select {
+  display: block !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-color: var(--bg-card) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A837B' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 2px !important;
+  padding: 10px 36px 10px 14px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.875rem !important;
+  color: var(--ink) !important;
+  outline: none !important;
+  cursor: pointer !important;
+  transition: border-color 0.2s !important;
+}
+.field-select:focus {
+  border-color: var(--rust) !important;
+  outline: none !important;
+}
+
+/* ---- Button ---- */
+
+.btn-primary {
+  display: inline-block !important;
+  background-color: var(--rust) !important;
+  color: #fff !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  padding: 11px 28px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s !important;
+  text-decoration: none !important;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--rust-dark) !important;
+}
+.btn-primary:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
 }
